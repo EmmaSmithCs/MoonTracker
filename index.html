@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moon Phase Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+    <main>
+        <section id="heroSection">
+            <canvas id="stars"></canvas>
+            <div id="moon"></div>
+            <h1 id="phase">Loading...</h1>
+            <p id="illumination"></p>
+            <p id="rise"></p>
+            <p id="set"></p>
+            <p id="nextFull"></p>
+            <p id="nextNew"></p>
+            <p id="stargazing"></p>
+        </section>
+
+        <section id ="calendarSection">
+            <div id="calendarHeader">
+                <div id="prevMonth">&#8249;</div>
+                <h2 id="calendarTitle"></h2>
+                <div id="nextMonth">&#8250;</div>
+            </div>
+            <div id="calendarGrid"></div>
+            <div id="dayPanel" class="hidden">
+                <button id="closeDayPanel">X</button>
+                <div id="dayPanelContent"></div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js" type="module"></script>
+</body>
+</html>

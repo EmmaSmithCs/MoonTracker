@@ -1,0 +1,320 @@
+/* Styles */
+
+/* Reset default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { 
+    overflow-y: hidden; 
+    height: 100%; 
+}
+
+#heroSection {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#calendarSection {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Body styling */
+body {
+    background: #0a0a0f;
+    color: #f1efe8;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    height: auto;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+ 
+/* Main container styling */
+main {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Moon styling */
+#moon {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: #f1efe8;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 40px rgba(241, 239, 232, 0.15),
+                0 0 80px rgba(241, 239, 232, 0.05);
+}
+
+/* Phase name styling */
+#phase {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* Illumination styling */
+#illumination {
+    font-size: 1rem;
+    color: #888780;
+    letter-spacing: 0.1em;
+}
+
+/* Rise and set time styling */
+#rise, #set {
+    font-size: 0.95rem;
+    color: #888780;
+    letter-spacing: 0.08em;
+}
+
+/* Next full/new moon styling */
+#nextFull, #nextNew {
+    font-size: 0.9rem;
+    color: #888780;
+    letter-spacing: 0.08em;
+}
+
+/* Stargazing information styling */
+#stargazing {
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    margin-top: 0.5rem;
+}
+
+/* Stars styling */
+canvas#stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Vignette effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, transparent 60%, #0a0a0f 100%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Calendar styling */
+#calendarSection {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 4rem 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Calendar header styling */
+#calendarHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+/* Calendar title styling */
+#calendarHeader h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* Calendar navigation buttons styling */
+#prevMonth, #nextMonth {
+    background: none;
+    border: none;
+    color: #f1efe8;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 0 1rem;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+/* Calendar navigation buttons hover effect */
+#prevMonth:hover, #nextMonth:hover {
+    opacity: 1;
+}
+
+/* Calendar grid styling */
+#calendarGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+/* Calendar day styling */
+.calendarDay {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 0.5px solid transparent;
+    transition: border-color 0.2s, background-color 0.2s;
+    padding: 4px;
+    gap: 3px;
+}
+
+/* Calendar day hover effect */
+.calendarDay:hover {
+    border-color: rgba(241, 239, 232, 0.2);
+    background: rgba(241, 239, 232, 0.05);
+}
+
+/* Current day styling */
+.calendarDay.today {
+    border-color: rgba(241, 239, 232, 0.4);
+}
+
+/* Empty day styling */
+.calendarDay.empty {
+    cursor: default;
+}
+
+/* Day Number styling */
+.dayNumber {
+    font-size: 0.65rem;
+    color: #888780;
+    letter-spacing: 0.05em;
+}
+
+/* Moon phase icon styling */
+.moonIcon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+/* Day events styling */
+.dayEvents {
+    display: flex;
+    gap: 1px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.55rem;
+    min-height: 10px;
+}
+
+/* Hidden class for calendar */
+.hidden {
+    display: none;
+}
+
+/* Day panel styling */
+#dayPanel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(100, 100, 135, 0.96);
+    border: 1px solid rgba(241, 239, 232, 0.6);
+    border-radius: 16px;
+    padding: 2rem;
+    width: 90%;
+    z-index: 101;
+    max-width: 400px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(241, 239, 232, 0.25),
+                0 0 70px rgba(241, 239, 232, 0.12),
+                0 0 140px rgba(241, 239, 232, 0.06);
+}
+
+/* Close button styling */
+#closeDayPanel {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: #f1efe8;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Day panel content styling */
+#dayPanelContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+    text-align: center;
+}
+
+/* Day panel moon styling */
+.panelMoon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0.5rem 0;
+}
+
+/* Day panel phase name styling */
+.panelPhase {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f1efe8;
+}
+
+/* Day panel stats styling */
+.panelStat {
+    font-size: 0.9rem;
+    color: #f1efe8;
+    letter-spacing: 0.05em;
+}
+
+/* Panel events styling */
+.panelEvent {
+    font-size: 0.9rem;
+    color: #f1efe8;
+    background: rgba(241, 239, 232, 0.15);
+    border-radius: 999px;
+    padding: 4px 14px;
+    letter-spacing: 0.05em;
+}
+
+/* Panel overlay styling */
+.panelOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 99;
+}
+
